@@ -1,58 +1,58 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aplikasi Layanan BPMSPH
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mendukung layanan publik Balai Pengujian Mutu dan Sertifikasi Produk Hewan (BPMSPH). Masyarakat dapat mengakses informasi layanan, mengirim pengaduan, dan mengisi Pakta Integritas. Petugas mengelola pengaduan, data Pakta Integritas, serta konten website melalui dashboard admin.
 
-## About Laravel
+## Fitur utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Halaman publik untuk informasi layanan, kontak, dan konten website.
+- Form pengaduan beserta pengelolaan status, penerusan kepada kepala bagian, dan jawaban pengaduan.
+- Form Pakta Integritas, dokumen PDF, dan penilaian.
+- Dashboard admin untuk statistik, ekspor data, serta pengelolaan akun, kategori pengaduan, kepentingan Pakta, banner, dan layanan website.
+- Akses dashboard dibatasi sesuai role pengguna.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Role pengguna
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Super Admin** — mengelola akun, pengaduan, Pakta Integritas, pilihan form, dan konten website.
+- **Admin Pengaduan** — menangani pengaduan dan kategori pengaduan.
+- **Admin Pakta** — mengelola data serta penilaian Pakta Integritas dan pilihan kepentingan.
+- **Kepala Bagian** — menangani pengaduan yang diteruskan kepadanya.
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3 atau lebih baru dan Laravel 13.
+- SQLite sebagai database bawaan; MySQL juga tersedia melalui konfigurasi Laravel.
+- Composer untuk dependensi PHP.
+- Node.js dan npm untuk aset frontend melalui Vite.
+- Dompdf untuk dokumen PDF dan PhpSpreadsheet untuk ekspor Excel.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan aplikasi
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan PHP, Composer, Node.js, dan npm telah terpasang. Dari direktori proyek jalankan:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer run setup
+php artisan db:seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Perintah setup memasang dependensi, menyiapkan file environment dan application key, menjalankan migrasi, serta membangun aset frontend. Secara bawaan, SQLite menggunakan `database/database.sqlite`. Sesuaikan konfigurasi database di `.env` jika menggunakan MySQL.
 
-## Contributing
+Seeder membuat akun awal untuk **Super Admin**, **Admin Pengaduan**, dan **Admin Pakta**. Username akun dapat dilihat di `database/seeders/DatabaseSeeder.php`. Ganti password awal sebelum aplikasi digunakan di lingkungan produksi.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka alamat yang ditampilkan oleh `php artisan serve`. Halaman login admin tersedia di `/admin/login`.
 
-## Code of Conduct
+Untuk pengembangan aset frontend, jalankan `npm run dev`. Untuk menjalankan tes aplikasi:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan test
+```
 
-## Security Vulnerabilities
+## Perbaikan terbaru
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Seeder kini membuat atau memperbarui akun Super Admin, Admin Pengaduan, dan Admin Pakta sehingga aman dijalankan berulang kali.
+- Garis bawah pada tombol logout di sidebar admin dihilangkan.
+- Judul dan deskripsi halaman admin dirapikan pada tampilan responsif agar berada di tengah dan tidak tertutup tombol hamburger.
+- Jarak dan padding footer halaman publik dipadatkan pada layar kecil.
+- Pengaturan posisi horizontal dan vertikal banner dihapus sesuai permintaan; unggah dan pratinjau banner tetap tersedia.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**© 2026 Kaysan Tech (KT). Dikembangkan oleh Kaysan Tech**
